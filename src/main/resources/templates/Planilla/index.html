@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns="http://www.w3.org/1999/xhtml">
+    <head th:replace="Layout/plantilla ::head">
+        <title>Lista de Planillas</title>
+    </head>
+<body>
+
+    <header th:replace="/Layout/plantilla :: header"></header>
+
+    <div class="container text-center mt-3">
+
+        <div class="row justify-content-between">
+            <div class="col-6 mx-auto">
+                <h4>Gestión de Planillas</h4>
+            </div>
+
+            <div class="col-6 mx-auto">
+                <h4>Fecha Actual: <span th:text="${fechaActual}"></span></h4>
+            </div>
+
+        </div>
+
+      
+        <div class="mt-3">
+
+            <div class="row mt-4 p-3 border rounded shadow-sm bg-light">
+                
+                <div class="col-12 col-md-6 mb-3">
+                    <form th:action="@{/calcular}" method="post" th:object="${planilla}" class="row align-items-end">
+                       
+                        <div class="col-6 col-md-3">
+                            <label for="fecha" class="form-label">Fecha</label>
+                            <input type="date" id="fecha" name="fecha" class="form-control"  required th:field="*{fecha}">
+                        </div>
+                    
+                        
+                        <div class="col-6 col-md-3">
+                            <label for="tipoPlanilla" class="form-label">Tipo de Planilla</label>
+                            <select id="tipo_planilla" name="tipo_planilla" class="form-select" required th:field="*{tipo_planilla}">
+                
+                                <option value="Ordinaria">Ordinaria</option>
+                                <option value="Aguinaldo">Aguinaldo</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-3">
+                            <button type="submit" class="btn btn-primary w-100">Calcular</button>
+                        </div>
+                    </form>
+                </div>
+            
+                <!--buscar planillas por mes -->
+                <div class="col-12 col-md-6 mb-3">
+                    <p>Buscar Planillas Por Fecha</p>
+                    <form th:action="@{/buscarPlanillas}" method="get">
+                        <div class="row justify-content-center">
+                            <div class="col-4 col-md-4">
+                                <input type="date" id="fecha" name="fecha" class="form-control" required>
+                            </div>
+                            <div class="col-3 col-md-4">
+                                <button type="submit" class="btn btn-secondary w-100">Buscar</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+
+        <div class="row mt-2 justify-content-center" th:if="${mensaje != null and !mensaje.empty}">
+            <div class="col-6">
+                <div class="alert alert-info">
+                    <p th:text="${mensaje}"></p>
+                </div>
+            </div>
+        </div>
+        
+        
+
+
+        <div th:if="${detalles != null and !detalles.empty}" class="row mt-2" id="">
+            <div class="col-12 mx-auto">
+                <table class="table table-hover mx-auto" id="tablaIndexDetallePlanilla">
+                    <thead>
+                        <tr>
+                            <th>Codigo</th>
+                            <th>Nombre de Empleado</th>
+                            <th>Salario Base</th>
+                            <th>Total Deducciones</th>
+                            <th>Total Aumentos</th>
+                            <th>Salario Bruto</th>
+                            <th>Salario Neto</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${detalles}">
+                            <td th:text="${item.id_detalle_planilla}"></td>                       
+                            <td th:text="${item.nombre_empleado}"></td>
+                            <td th:text="${item.salario_base}"></td>
+                            <td th:text="${item.total_deducciones}"></td>
+                            <td th:text="${item.total_aumentos}"></td>
+                            <td th:text="${item.salario_bruto}"></td>
+                            <td th:text="${item.salario_neto}"></td>
+                            <td>
+                                <a th:href="@{/detalle/{id}(id=${item.id_detalle_planilla})}" class="btn btn-link">
+                                    <i class="fas fa-pen"></i> Detalles
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+            
+
+        $(document).ready(function () {
+            
+            $('#tablaIndexDetallePlanilla').DataTable({
+                "ordering": false,
+                "pageLength": 10,
+                "searching":true,
+                "lengthChange": false,
+            });
+        });
+
+
+        const hoy = new Date();
+        const yyyy = hoy.getFullYear();
+        const mm = String(hoy.getMonth() + 1).padStart(2, '0'); 
+        const dd = String(hoy.getDate()).padStart(2, '0'); 
+
+        const fechaActual = `${yyyy}-${mm}-${dd}`;
+
+        const dateInput = document.getElementById('fecha');
+        dateInput.max = fechaActual;
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/xhtml">
+<head th:replace="Layout/plantilla ::head">
+    <title>Detalle de Planilla</title>
+
+</head>
+<body>
+
+<header th:replace="/Layout/plantilla :: header"></header>
+
+<div class="container my-4">
+
+
+    <div class="row text-center">
+        <div class="col 6">
+            <h2 class="fw-bold">Detalles de Planilla</h2>
+        </div>
+    </div>
+
+    <div class="row mt-5 p-3 border rounded shadow-sm bg-light">
+        <div class="col-4">
+            <label><strong>Empleado:</strong></label>
+            <span class="ms-2" th:text="${detallesDelNombramiento.nombre_empleado}">Nombre del Empleado</span>
+        </div>
+    
+        <div class="col-4">
+            <label><strong>Cédula:</strong></label>
+            <span class="ms-2" th:text="${detallesDelNombramiento.numero_cedula}">Número de Cédula</span>
+        </div>
+    
+        <div class="col-4">
+            <label><strong>Fecha:</strong></label>
+            <span class="ms-2" th:text="${detallesDelNombramiento.fecha}">Fecha</span>
+        </div>
+    </div>
+
+    
+    <div class="row mt-2 p-3 border rounded shadow-sm bg-light">
+        <div class="col-4">
+            <label><strong>Dias laborados:</strong></label>
+            <span class="ms-2" th:text="${detallesDelNombramiento.dias_trabajados}"></span>
+        </div>
+    
+        <div class="col-4">
+            <label><strong>Monto total Por pagos Adicionales:</strong></label>
+            <span class="ms-2" th:text="${detallesDelNombramiento.total_aumentos}"></span>
+        </div>
+    
+        <div class="col-4">
+            <label><strong>Monto total por Deducciones:</strong></label>
+            <span class="ms-2" th:text="${detallesDelNombramiento.total_deducciones}">Fecha</span>
+        </div>
+    </div>
+
+
+    
+    <!-- Tarjetas de información -->
+    <div class="row mt-4 g-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    Pagos Adicionales
+                </div>
+                <div th:if="${pagosAdicionales.size() > 0}">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item" th:each="pago:${pagosAdicionales}">
+                            <span th:text="${pago.descripcion}">: </span>  
+                            <strong th:text="${pago.monto}"> </strong>
+                        </li>
+                    </ul>
+                </div>
+                <div th:if="${pagosAdicionales.size()==0}">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <p>No cuenta con pagos adicionales</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    Deducciones
+                </div>
+                <div th:if="${deducciones.size() > 0}">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item" th:each="pago : ${deducciones}">
+                            <span th:text="${pago.descripcion}">:</span>  
+                            <strong th:text="${pago.monto}"> </strong>
+                        </li>
+                        <li class="list-group-item">
+                            Descuento Por Pensión: <strong><span th:text="${#numbers.formatDecimal(detallesDelNombramiento.descuento_pension, 1, 2)}"></span></strong>
+                            
+                        </li>
+                        <li class="list-group-item">
+                          Descuento Por Renta: <strong><span th:text="${detallesDelNombramiento.descuento_renta}"></span></strong> 
+                        </li>
+                 
+                    </ul>
+                </div>
+                <div th:if="${deducciones.size()==0}">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <p>No cuenta con deducciones</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    Salarios
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        Salario base: <strong><span th:text="${detallesDelNombramiento.salario_base}">0.00</span></strong> 
+                    </li>
+                    <li class="list-group-item">
+                        Salario Bruto: <strong><span th:text="${detallesDelNombramiento.salario_bruto}">0.00</span></strong>
+                    </li>
+                    <li class="list-group-item">
+                        Subsidio: <strong><span th:text="${detallesDelNombramiento.salario_subsidio}">0.00</span></strong> 
+                    </li>
+                    <li class="list-group-item">
+                        Salario Neto: <strong><span th:text="${detallesDelNombramiento.salario_neto}">0.00</span>:</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+
+        <div>
+            <a th:href="@{/planillas}" class="btn btn-primary"><span class="material-symbols-outlined">arrow_back</span> Volver </a>
+        </div>
+
+
+
+    </div>
+</div>
+
+</body>
+</html>
